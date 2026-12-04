@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon and Luck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, warm, a little secret
+   IDEA a night table set for the festival: moon above, a mooncake and a hongbao below
+   PICTURE the whole screen is the scene; the two objects are the only buttons
+   COLOUR night plum, lantern red, old gold
+   TYPE brush lettering for Chinese, a soft serif for English */
+:root{color-scheme:dark;--night:#120d1c;--night2:#1d1430;--red:#c4161c;--red2:#8e0e13;--gold:#e9b85a;--ink:#f4e9d8;--dim:#b7a98f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 80% at 70% 10%,var(--night2),var(--night) 60%);color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.han{font-family:"Ma Shan Zheng","Kaiti SC","STKaiti",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
+.moon{position:fixed;top:clamp(30px,8vh,90px);right:clamp(20px,10vw,160px);width:clamp(110px,18vw,200px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 38% 35%,#fff8e6,#f3dfae 55%,#d9bd7f);box-shadow:0 0 60px 20px rgba(243,223,174,.18),0 0 160px 60px rgba(243,223,174,.08)}
+.moon i{position:absolute;border-radius:50%;background:rgba(190,160,100,.25)}
+.note{position:fixed;top:clamp(26px,6vh,70px);left:max(5vw,18px);max-width:26ch}
+.note .han{font-size:clamp(40px,7vw,64px);line-height:1;color:var(--gold);display:block;white-space:nowrap}
+.note p{margin:.6em 0 0;color:var(--dim);font-style:italic}
+</style>
+<div id="sky"></div>
+<div class="moon"><i style="width:18%;height:18%;left:22%;top:30%"></i><i style="width:11%;height:11%;left:55%;top:58%"></i><i style="width:8%;height:8%;left:62%;top:24%"></i></div>
+<div class="note"><span class="han">花好月圆</span><p>Tap the mooncake. Open the envelope.</p></div>
+
+<style>
+.table{position:fixed;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(#3a1a14,#24100c);border-top:2px solid #5a2a1f}
+.scene{position:fixed;left:0;right:0;bottom:16vh;display:flex;justify-content:center;align-items:flex-end;gap:clamp(30px,10vw,140px);padding:0 16px}
+button.obj{all:unset;cursor:pointer;position:relative;display:block;border-radius:12px}
+button.obj:focus-visible{outline:2px dashed var(--gold);outline-offset:8px}
+.cake svg{width:clamp(140px,20vw,200px);display:block;filter:drop-shadow(0 14px 10px rgba(0,0,0,.45));transition:transform .2s}
+.cake:hover svg{transform:translateY(-3px) rotate(-3deg)}
+.cake:active svg{transform:scale(.96)}
+</style>
+<div class="table"></div>
+<div class="scene">
+ <button class="obj cake" id="cake" aria-label="Mooncake: release lanterns">
+  <svg viewBox="0 0 220 200" aria-hidden="true">
+   <ellipse cx="110" cy="168" rx="104" ry="24" fill="#e9e1d2"/>
+   <ellipse cx="110" cy="164" rx="84" ry="16" fill="#d6ccba"/>
+   <g transform="translate(110 100)">
+    <g fill="#9c5521" id="petals"></g>
+    <circle r="72" fill="#b86a2c"/>
+    <circle r="58" fill="none" stroke="#8a4a1b" stroke-width="3"/>
+    <circle r="52" fill="none" stroke="#d58b45" stroke-width="1.5" opacity=".6"/>
+    <text class="han" y="1" text-anchor="middle" dominant-baseline="middle" font-size="44" fill="#d58b45" opacity=".7" transform="translate(-1.5 -1.5)">中秋</text>
+    <text class="han" y="1" text-anchor="middle" dominant-baseline="middle" font-size="44" fill="#7b3f15">中秋</text>
+   </g>
+  </svg>
+ </button>
+
+<style>
+button.env{width:170px;height:230px;perspective:800px}
+.env>*{position:absolute;left:0;right:0}
+.e-back{inset:0;background:var(--red2);border-radius:8px}
+.card{z-index:1;left:12px;right:12px;top:14px;height:200px;background:#fbf3e3;color:#3a1a14;border-radius:6px;padding:14px 10px;text-align:center;transition:transform .7s cubic-bezier(.3,1.3,.5,1) .35s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.card .han{font-size:30px;line-height:1.15;color:var(--red);display:block}
+.card .py{font-size:14px;color:#7a5a40;font-style:italic;display:block;margin-top:2px}
+.card .en{font-size:15px;line-height:1.25;display:block;margin-top:6px}
+.e-front{z-index:2;inset:0;background:var(--red);border-radius:8px;clip-path:polygon(0 30%,50% 42%,100% 30%,100% 100%,0 100%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.fu{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:46px;color:var(--gold);z-index:3;pointer-events:none}
+.flap{top:0;height:42%;background:#d42a2f;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);transform-origin:top;transition:transform .45s ease,z-index 0s .2s;z-index:4;border-radius:8px 8px 0 0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .card{transform:translateY(-150px)}
+.again{position:absolute;left:50%;bottom:-48px;transform:translateX(-50%);white-space:nowrap;font:inherit;font-size:16px;color:var(--gold);background:none;border:1px solid rgba(233,184,90,.5);border-radius:99px;padding:6px 16px;min-height:36px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s .9s}
+.env.open+.again{opacity:1;pointer-events:auto}
+@media (max-width:600px){button.env{zoom:.78}.scene{bottom:12vh}.table{height:30vh}}
+</style>
+ <div style="position:relative">
+  <button class="obj env" id="env" aria-label="Red envelope: open for a wish">
+   <div class="e-back"></div>
+   <div class="card" aria-live="polite"><span class="han" id="w-han"></span><span class="py" id="w-py"></span><span class="en" id="w-en"></span></div>
+   <div class="e-front"></div>
+   <div class="flap"></div>
+   <div class="fu han">福</div>
+  </button>
+  <button class="again" id="again">another one</button>
+ </div>
+</div>
+
+<style>
+.lantern{position:fixed;bottom:-90px;pointer-events:none;animation:rise var(--t) linear forwards}
+.lantern div{animation:sway 3s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(calc(-100vh - 140px))}}
+@keyframes sway{from{transform:translateX(-10px) rotate(-4deg)}to{transform:translateX(10px) rotate(4deg)}}
+.foot{position:fixed;right:14px;bottom:10px;font-size:13px;color:#8d7a64;font-style:italic}
+</style>
+<div class="foot">made by jeremy</div>
+
+<script>
+{
+const sky=document.getElementById('sky');
+for(let i=0;i<70;i++){const s=document.createElement('div');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*60+'%';s.style.animationDelay=(Math.random()*4)+'s';if(Math.random()<.2){s.style.width=s.style.height='3px'}sky.appendChild(s)}
+
+const petals=document.getElementById('petals');
+let p='';for(let i=0;i<12;i++){const a=i*Math.PI/6;p+=`<circle cx="${(Math.cos(a)*70).toFixed(1)}" cy="${(Math.sin(a)*70).toFixed(1)}" r="18"/>`}petals.innerHTML=p;
+
+const lanternSVG=`<svg width="W" height="H" viewBox="0 0 40 56"><rect x="13" y="0" width="14" height="5" rx="1" fill="#e9b85a"/><rect x="3" y="5" width="34" height="42" rx="15" fill="#d7262b"/><rect x="3" y="5" width="34" height="42" rx="15" fill="url(#g)"/><path d="M20 6v40M11 8c-4 12-4 26 0 38M29 8c4 12 4 26 0 38" stroke="#8e0e13" stroke-width="1" fill="none" opacity=".6"/><rect x="13" y="47" width="14" height="4" rx="1" fill="#e9b85a"/><path d="M20 51v5" stroke="#e9b85a" stroke-width="1.5"/><defs><radialGradient id="g" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#ffd27a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs></svg>`;
+function release(){
+ for(let i=0;i<12;i++){
+  const l=document.createElement('div');l.className='lantern';
+  const sz=26+Math.random()*30;
+  l.style.left=(Math.random()*94+2)+'vw';
+  l.style.setProperty('--t',(8+Math.random()*7)+'s');
+  l.style.animationDelay=(Math.random()*2.5)+'s';
+  l.style.filter=`drop-shadow(0 0 ${sz/3}px rgba(255,160,60,.7))`;
+  l.style.opacity=(.65+Math.random()*.35).toFixed(2);
+  l.innerHTML='<div style="animation-delay:-'+(Math.random()*3).toFixed(1)+'s">'+lanternSVG.replace('W',sz).replace('H',sz*1.4)+'</div>';
+  l.addEventListener('animationend',e=>{if(e.target===l)l.remove()});
+  document.body.appendChild(l);
+ }
+}
+document.getElementById('cake').addEventListener('click',release);
+
+const wishes=[
+ ['万事如意','wàn shì rú yì','May everything go the way you want'],
+ ['身体健康','shēn tǐ jiàn kāng','Wishing you good health'],
+ ['恭喜发财','gōng xǐ fā cái','Wishing you a rich new year'],
+ ['心想事成','xīn xiǎng shì chéng','May your wishes come true'],
+ ['平平安安','píng píng ān ān','Stay safe and at peace'],
+ ['学业进步','xué yè jìn bù','May you do well in school'],
+ ['年年有余','nián nián yǒu yú','More than enough, every year'],
+ ['大吉大利','dà jí dà lì','Great luck to you'],
+ ['阖家团圆','hé jiā tuán yuán','May your family be together']
+];
+let last=-1;
+function pick(){let i;do{i=Math.floor(Math.random()*wishes.length)}while(i===last);last=i;const w=wishes[i];
+ document.getElementById('w-han').textContent=w[0];document.getElementById('w-py').textContent=w[1];document.getElementById('w-en').textContent=w[2]}
+const env=document.getElementById('env');
+env.addEventListener('click',()=>{if(!env.classList.contains('open')){pick();env.classList.add('open')}else{env.classList.remove('open')}});
+document.getElementById('again').addEventListener('click',()=>{env.classList.remove('open');setTimeout(()=>{pick();env.classList.add('open')},500)});
+}
+</script>
+</body>
+</html>
