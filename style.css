@@ -27,3 +27,8 @@ hr {
   background-size: contain;
   margin: 24px 0;
 }
+
+.cow {
+  width: 300px;
+  height: auto;
+}
