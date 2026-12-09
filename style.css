@@ -32,3 +32,8 @@ hr {
   width: 300px;
   height: auto;
 }
+.image img{
+  max-width: 300px;
+  height: auto;
+  text-align: center;
+}
