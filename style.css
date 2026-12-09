@@ -2,7 +2,9 @@
   display: flex;
   align-items: center;
   gap: 16px;
+  justify-content: center
 }
+
 .avatar {
   width: 60px;
   height: 60px;
@@ -12,6 +14,7 @@
 body {
   background-color: #fdf6ec;
   font-family: 'Alike', serif;
+  text-align: center;
   }
 
 .avatar {
@@ -36,4 +39,8 @@ hr {
   max-width: 300px;
   height: auto;
   text-align: center;
+}
+
+ul, ol {
+  list-style-position: inside;
 }
