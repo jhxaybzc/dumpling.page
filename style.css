@@ -12,9 +12,10 @@
 }
 
 body {
-  background-color: #fdf6ec;
+  background-color: #1E282D;
   font-family: 'Alike', serif;
   text-align: center;
+  color: #AFDC51;
   }
 
 .avatar {
@@ -29,6 +30,7 @@ hr {
   background: url("line.png") no-repeat center;
   background-size: contain;
   margin: 24px 0;
+  filter: invert(1);
 }
 
 .cow {
@@ -43,4 +45,9 @@ hr {
 
 ul, ol {
   list-style-position: inside;
+}
+
+a {
+  color: #F9D949;
+  text-decoration: none;
 }
