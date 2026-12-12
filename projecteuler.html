@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script>
+<script>
   window.MathJax = {
-    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    startup: { typeset: false }
   };
 </script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -18114,5 +18116,66 @@ Find $E(3\,000\,000)$.</p>
         <p>© 2026 Jeremy Huang</p>
         <p>Go back to <a href="/">the main page</a>.</p>
     </footer>
+    <script>
+const PER_PAGE = 50;
+const main = document.querySelector('main');
+
+// group everything from one "Problem N" heading up to the next into one box
+const problems = [];
+let cur = null;
+for (const node of [...main.childNodes]) {
+  if (node.nodeName === 'H4' && node.textContent.startsWith('Problem')) {
+    cur = document.createElement('div');
+    cur.id = 'problem=' + node.textContent.replace(/\D/g, '');
+    node.before(cur);
+    problems.push(cur);
+  }
+  if (node.nodeName === 'SMALL') cur = null;  // stop at "Last updated"
+  if (cur) cur.appendChild(node);
+}
+
+// links to other problems stay on this page; other Project Euler links and images go to their site
+main.querySelectorAll('a[href]').forEach(a => {
+  const h = a.getAttribute('href');
+  if (/^problem=\d+$/.test(h)) a.setAttribute('href', '#' + h);
+  else if (!/^(https?:|#|mailto:)/.test(h)) a.href = 'https://projecteuler.net/' + h;
+});
+main.querySelectorAll('img[src]').forEach(img => {
+  const s = img.getAttribute('src');
+  if (!/^(https?:|data:)/.test(s)) img.src = 'https://projecteuler.net/' + s;
+});
+
+const pages = Math.ceil(problems.length / PER_PAGE);
+const nav = document.createElement('div');
+main.appendChild(nav);
+let current = -1;
+
+function show(p) {
+  if (p !== current) {
+    current = p;
+    problems.forEach((d, i) => d.style.display = Math.floor(i / PER_PAGE) === p ? '' : 'none');
+    MathJax.typesetPromise(problems.slice(p * PER_PAGE, (p + 1) * PER_PAGE));
+  }
+  nav.innerHTML = '';
+  for (let i = 0; i < pages; i++) {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    b.disabled = i === p;
+    b.onclick = () => { location.hash = ''; show(i); scrollTo(0, 0); };
+    nav.appendChild(b);
+  }
+}
+
+// open the right page for a URL like page.html#problem=67
+function goToHash() {
+  const i = problems.findIndex(d => '#' + d.id === decodeURIComponent(location.hash));
+  if (i === -1) { if (current === -1) show(0); return; }
+  show(Math.floor(i / PER_PAGE));
+  problems[i].scrollIntoView();
+}
+
+window.addEventListener('hashchange', goToHash);
+MathJax.startup.promise.then(goToHash);
+</script>
 </body>
 </html>
