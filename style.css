@@ -12,10 +12,12 @@
 }
 
 body {
-  background-color: #1E282D;
+  background-color: #272822;
   font-family: 'Alike', serif;
   text-align: center;
-  color: #AFDC51;
+  color: rgb(175, 220, 81);
+  font-size: 1.1rem
+
   }
 
 .avatar {
