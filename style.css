@@ -9,7 +9,6 @@
   font-family: "Jeremy Hand";
   src: url("/fonts/jeremyhand.woff2") format("woff2");
 }
-body { font-family: "Jeremy Hand", serif; }
 
 .avatar {
   width: 60px;
@@ -22,8 +21,7 @@ body {
   font-family: 'Jeremy Hand', serif;
   text-align: center;
   color: rgb(175, 220, 81);
-  font-size: 1.1rem
-
+  font-size: 1.4rem
   }
 
 .avatar {
