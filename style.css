@@ -5,6 +5,12 @@
   justify-content: center
 }
 
+@font-face {
+  font-family: "Jeremy Hand";
+  src: url("/fonts/jeremyhand.woff2") format("woff2");
+}
+body { font-family: "Jeremy Hand", serif; }
+
 .avatar {
   width: 60px;
   height: 60px;
