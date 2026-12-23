@@ -60,3 +60,9 @@ a {
   padding: 10px;
   margin-bottom: 20px;
 }
+
+figcaption {
+  font-size: 0.9rem;
+  color: #f97b49;
+  margin-top: 8px;
+}
