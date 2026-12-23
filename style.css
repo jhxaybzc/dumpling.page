@@ -66,3 +66,14 @@ figcaption {
   color: #f97b49;
   margin-top: 8px;
 }
+
+.scavengerhunt {
+  background-color:aquamarine;
+  color:#000000;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+.scavengerhunt:hover {
+  background-color:#ffffff;
+}
