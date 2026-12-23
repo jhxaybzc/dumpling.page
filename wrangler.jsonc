@@ -1,0 +1,9 @@
+{
+  "name": "dumpling-page",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": ".",
+    // show 404.html when a page doesn't exist
+    "not_found_handling": "404-page"
+  }
+}
