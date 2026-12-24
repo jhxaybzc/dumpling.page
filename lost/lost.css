@@ -1,0 +1,7 @@
+main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+main img { max-width: 100%; height: auto; }
+main audio { width: 100%; max-width: 420px; }
+main ol { display: inline-block; text-align: left; }
+img[src^="slide"], img[src="shapes.svg"], img[src="grid.svg"] { background-color: #ffffff; }
+.cipher { font-family: monospace; word-break: break-all; }
+.sum { display: inline-block; font-family: monospace; font-size: 1.8em; text-align: right; }
