@@ -34,8 +34,73 @@
     <h3>What do the two digits mean to a telegraph operator? Three words stuck together.</h3>
     <hr>
   </main>
-  <footer>
-    <a href="https://dumpling.page/">Dumpling.Page</a>
-  </footer>
+<section id="comments" data-page="januaryscavengerhunt">
+  <h2>Comments</h2>
+  <p id="comment-status"></p>
+  <div id="comment-list"></div>
+
+  <form method="post" action="https://dumplingcomments.jhxaybzc.workers.dev/comments">
+    <input type="hidden" name="page" value="post5">
+    <input type="hidden" name="return" value="">
+    <p>
+      <label for="c-name">Name (optional)</label><br>
+      <input id="c-name" name="name" maxlength="40">
+    </p>
+    <p>
+      <label for="c-body">Comment</label><br>
+      <textarea id="c-body" name="body" rows="5" maxlength="2000" required></textarea>
+    </p>
+    <p hidden>
+      <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    </p>
+    <p><button type="submit">Post</button></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  var api = "https://dumplingcomments.jhxaybzc.workers.dev/comments";
+  var box = document.getElementById("comments");
+  var page = box.dataset.page;
+  box.querySelector('input[name="return"]').value = location.href.split("#")[0].split("?")[0];
+
+  var messages = {
+    sent: "Thanks for commenting!",
+    slow: "You're posting a lot. Please wait a few minutes.",
+    error: "Something was wrong with that comment. Please try again."
+  };
+  var status = new URLSearchParams(location.search).get("comment");
+  if (messages[status]) document.getElementById("comment-status").textContent = messages[status];
+
+  fetch(api + "?page=" + encodeURIComponent(page))
+    .then(function (r) { return r.json(); })
+    .then(function (comments) {
+      var list = document.getElementById("comment-list");
+      if (!comments.length) { list.textContent = "No comments yet."; return; }
+      comments.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "comment";
+        var who = document.createElement("p");
+        var b = document.createElement("b");
+        b.textContent = c.name;
+        who.appendChild(b);
+        who.appendChild(document.createTextNode(" " + new Date(c.created * 1000).toISOString().slice(0, 10)));
+        var text = document.createElement("p");
+        text.textContent = c.body;
+        text.style.whiteSpace = "pre-wrap";
+        div.appendChild(who);
+        div.appendChild(text);
+        list.appendChild(div);
+      });
+    })
+    .catch(function () {
+      document.getElementById("comment-list").textContent = "Couldn't load comments.";
+    });
+})();
+</script>
+    <footer>
+        <p>Go back to <a href="/">the main page</a>.</p>
+        <p>© 2026 Jeremy Huang</p>
+    </footer>
 </body>
 </html>
