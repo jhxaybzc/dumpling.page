@@ -77,3 +77,9 @@ figcaption {
 .scavengerhunt:hover {
   background-color:#ffffff;
 }
+
+.box {
+  border: 2px solid #d95d39;
+  padding: 10px;
+  border-radius: 5px;
+}
