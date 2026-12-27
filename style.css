@@ -83,3 +83,8 @@ figcaption {
   padding: 10px;
   border-radius: 5px;
 }
+
+.scavengerhuntmark {
+  background-color: #5023AE;
+  color:rgb(175, 220, 81);
+}
