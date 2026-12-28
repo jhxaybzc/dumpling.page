@@ -24,6 +24,20 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥟</text></svg>">
 </head>
 <body>
+  <dialog id="warning">
+  <h2>Before you read</h2>
+  <p>This post may contain hard topics.</p>
+  <button id="agree">I understand, show me the post</button>
+  <br>
+  <a href="/blog.html">Take me back</a>
+</dialog>
+
+<script>
+  const box = document.getElementById("warning");
+  box.showModal();
+  box.addEventListener("cancel", (e) => e.preventDefault());
+  document.getElementById("agree").onclick = () => box.close();
+</script>
     <header>
         <h1>My life depicted by a webcomic…</h1>
         <p>Posted on December 27, 2026</p>

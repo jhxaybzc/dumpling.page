@@ -88,3 +88,16 @@ figcaption {
   background-color: #5023AE;
   color:rgb(175, 220, 81);
 }
+
+dialog {
+  max-width: 420px;
+  padding: 20px;
+  border: 2px solid #bfdbf7;
+  border-radius: 8px;
+  background: #0b525b;
+  color: #bfdbf7;
+}
+
+dialog::backdrop {
+  background: #0b525b;
+}
