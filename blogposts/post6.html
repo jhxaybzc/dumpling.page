@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zp42njd3bg");
+</script>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.canine.tools/js/pa-C_YkA0wsQbnwdcupWAgKJ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dumpling.Page</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=alike:400" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥟</text></svg>">
+</head>
+<body>
+    <header>
+        <h1>My life depicted by a webcomic…</h1>
+        <p>Posted on December 27, 2026</p>
+        <hr>
+    </header>
+    <main>
+        <article>
+            <p>After looking all over xkcd.com and explainxkcd.com, I have compiled four graphics that sum up my life well. And below each one, I will explain how it applies to my life.</p>
+            <figure><img src="https://imgs.xkcd.com/comics/extrapolating.png"><figcaption>https://xkcd.com/605/</figcaption></figure>
+            <p>This comic jokes about how one or two data points can seem to determine the rest of your life, like my 13 on the AMC 8 and 55 on the AMC 10.</p>
+            <figure><img src="https://imgs.xkcd.com/comics/survivorship_bias_2x.png"><figcaption>https://xkcd.com/1827/</figcaption></figure>
+            <p>This comic is a parody of success speeches. Such as achievement/motivation speeches. This applies to AoPS, only the people who qualified for AIME, got gold at the IMO, and cured cancer post. While people like me, who failed every math contest, stalk the forums and watch these people post.</p>
+            <figure><img src="https://imgs.xkcd.com/comics/spirit_2x.png" style="width: 500px; height: auto;"><figcaption>https://xkcd.com/695/</figcaption></figure>
+            <p>This comic explores what the Spirit rover's life would be like if it had a human personality. The rover lasted 5¼ active years on the Martian surface, far exceeding its expected mission duration of 90 Martian days. A sentient  robot might assume that after its initially planned 90 Martian-day mission was over, it would get to return home.  This assumes, of course, that the rover never understood that the mission was a one-way trip, and that the expectation was that it would simply fail after ninety days. When no one comes to return it home, Spirit, possibly in a pun on its name, keeps its hopes alive while continuously analyzing rock after rock for years.</p>
+            <p>This applies to my life, because it shows how I <strong><i>numb</i></strong> my bad contest results with more math and more contests, hoping (or rather, despairing) that I will one day do well.</p>
+            <figure><img src="https://imgs.xkcd.com/comics/helping.png"><figcaption>https://xkcd.com/383/</figcaption></figure>
+            <p>Everyone wants to help someone in need, but sometimes the help they can offer isn't enough, or is the wrong kind of help. Cueball tries to help Megan, who is in psychological or emotional distress, but despite his efforts, she ends up in an ambulance. It's implied that she either attempted suicide, engaged in severe self-harm, or hurt herself in some other way. The point is that sometimes no amount of help from the outside can help someone who is internally suffering.</p>
+            <p>I don’t think I have to explain how this applies to my life; if you still want to know, read my previous posts.</p>
+</article>
+    </main>
+    <hr>
+<section id="comments" data-page="post6">
+  <h2>Comments</h2>
+  <p id="comment-status"></p>
+  <div id="comment-list"></div>
+
+  <form method="post" action="https://dumplingcomments.jhxaybzc.workers.dev/comments">
+    <input type="hidden" name="page" value="post6">
+    <input type="hidden" name="return" value="">
+    <p>
+      <label for="c-name">Name (optional)</label><br>
+      <input id="c-name" name="name" maxlength="40">
+    </p>
+    <p>
+      <label for="c-body">Comment</label><br>
+      <textarea id="c-body" name="body" rows="5" maxlength="2000" required></textarea>
+    </p>
+    <p hidden>
+      <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    </p>
+    <p><button type="submit">Post</button></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  var api = "https://dumplingcomments.jhxaybzc.workers.dev/comments";
+  var box = document.getElementById("comments");
+  var page = box.dataset.page;
+  box.querySelector('input[name="return"]').value = location.href.split("#")[0].split("?")[0];
+
+  var messages = {
+    sent: "Thanks for commenting!",
+    slow: "You're posting a lot. Please wait a few minutes.",
+    error: "Something was wrong with that comment. Please try again."
+  };
+  var status = new URLSearchParams(location.search).get("comment");
+  if (messages[status]) document.getElementById("comment-status").textContent = messages[status];
+
+  fetch(api + "?page=" + encodeURIComponent(page))
+    .then(function (r) { return r.json(); })
+    .then(function (comments) {
+      var list = document.getElementById("comment-list");
+      if (!comments.length) { list.textContent = "No comments yet."; return; }
+      comments.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "comment";
+        var who = document.createElement("p");
+        var b = document.createElement("b");
+        b.textContent = c.name;
+        who.appendChild(b);
+        who.appendChild(document.createTextNode(" " + new Date(c.created * 1000).toISOString().slice(0, 10)));
+        var text = document.createElement("p");
+        text.textContent = c.body;
+        text.style.whiteSpace = "pre-wrap";
+        div.appendChild(who);
+        div.appendChild(text);
+        list.appendChild(div);
+      });
+    })
+    .catch(function () {
+      document.getElementById("comment-list").textContent = "Couldn't load comments.";
+    });
+})();
+</script>
+    <footer>
+        <p>Go back to <a href="/">the main page</a>.</p>
+        <p>© 2026 Jeremy Huang</p>
+    </footer>
+</body>
+</html>
