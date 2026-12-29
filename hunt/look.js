@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+// The parts around every question: the top of the page, the comment box, the CSS, and the script that notes how the page is used.
+export const HEAD = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -16,7 +17,7 @@
   plausible.init()
 </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The taxi</title>
+  <title>{TITLE}</title>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/postcards/postcards.css">
   <link rel="preconnect" href="https://fonts.bunny.net">
@@ -25,23 +26,18 @@
 </head>
 <body>
   <header>
-    <h1>The taxi</h1>
-    <p>step 17 of 30</p>
+    <h1>{TITLE}</h1>
+    <p>{SUB}</p>
   </header>
-  <main>
-    <hr>
-    <p>A mathematician went to visit his friend in the hospital. He said that his taxi had a boring number.</p>
-    <p>His friend said no, it was the smallest number you can write as two cubes added together in two different ways.</p>
-    <h3>What was the friend's last name?</h3>
-    <hr>
-  </main>
-<section id="comments" data-page="jan17">
+  `;
+
+export const COMMENTS = `<section id="comments" data-page="{ID}">
   <h2>Comments</h2>
   <p id="comment-status"></p>
   <div id="comment-list"></div>
 
   <form method="post" action="https://dumplingcomments.jhxaybzc.workers.dev/comments">
-    <input type="hidden" name="page" value="jan17">
+    <input type="hidden" name="page" value="{ID}">
     <input type="hidden" name="return" value="">
     <p>
       <label for="c-name">Name (optional)</label><br>
@@ -99,9 +95,48 @@
     });
 })();
 </script>
-    <footer>
-        <p>Go back to <a href="/">the main page</a>.</p>
-        <p>© 2026 Jeremy Huang</p>
-    </footer>
-</body>
-</html>
+    `;
+
+export const CSS = `main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+main img { max-width: 100%; height: auto; }
+main ol { display: inline-block; text-align: left; }
+.big { font-family: monospace; font-size: 1.6em; }
+.cards { margin: 0 auto; border-collapse: collapse; text-align: left; }
+.cards th, .cards td { border: 1px solid #75715e; padding: 6px 10px; }
+`;
+
+export const CLIENT = `// Notes how the page was used and sends it to the hunt. The start page tells players about this.
+(function () {
+  var step = Number(document.currentScript.dataset.step), s;
+  function reset() { s = { step: step, active: 0, away: 0, copies: 0, moves: 0, strokes: 0, straight: 0, jumps: 0, input: 0 }; }
+  reset();
+  function send() { if (navigator.webdriver) s.bot = 1; navigator.sendBeacon("/postcards/log", JSON.stringify(s)); reset(); }
+  setTimeout(send, 1500);
+  setInterval(function () { if (!document.hidden) s.active++; }, 1000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { if (!leaving) s.away++; endStroke(); send(); } });
+  document.addEventListener("copy", function () { s.copies++; });
+  document.addEventListener("submit", function (e) { if (e.target.closest("main")) { endStroke(); send(); } });
+  ["keydown", "wheel", "touchstart", "scroll"].forEach(function (n) { addEventListener(n, function () { s.input++; }, { passive: true }); });
+  addEventListener("beforeunload", function () { leaving = true; });
+  addEventListener("pageshow", function () { leaving = false; });
+  var stroke = [], last = null, since = 0, clicked = false, leaving = false;
+  // One stroke is a mouse movement with no pause in it. Hands curve and change speed.
+  function endStroke() {
+    var p = stroke, path = 0, v = []; stroke = [];
+    if (p.length < 6) return;
+    for (var i = 1; i < p.length; i++) { var d = Math.hypot(p[i].x - p[i - 1].x, p[i].y - p[i - 1].y); path += d; v.push(d / Math.max(1, p[i].t - p[i - 1].t)); }
+    if (path < 80) return;
+    var ends = Math.hypot(p[p.length - 1].x - p[0].x, p[p.length - 1].y - p[0].y);
+    var m = v.reduce(function (a, b) { return a + b; }) / v.length;
+    var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / v.length);
+    s.strokes++;
+    if (ends / path > 0.998 && sd / m < 0.5) s.straight++;
+  }
+  addEventListener("mousemove", function (e) {
+    if (last && e.timeStamp - last > 120) endStroke();
+    last = e.timeStamp; s.moves++; since++; stroke.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+  }, { passive: true });
+  addEventListener("pointerdown", function (e) { if (e.pointerType === "mouse" && !clicked && since < 3) s.jumps++; clicked = true; s.input++; }, { passive: true });
+})();
+`;
+
