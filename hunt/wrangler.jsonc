@@ -1,7 +1,0 @@
-{
-  "name": "dumplinghunt",
-  "main": "worker.js",
-  "compatibility_date": "2026-12-01",
-  "routes": [{ "pattern": "dumpling.page/postcards*", "zone_name": "dumpling.page" }],
-  "d1_databases": [{ "binding": "DB", "database_name": "hunt" }]
-}
