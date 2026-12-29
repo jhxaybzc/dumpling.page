@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zp42njd3bg");
+</script>
+    <!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.canine.tools/js/pa-C_YkA0wsQbnwdcupWAgKJ.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The last pile</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/postcards/postcards.css">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=alike:400" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥟</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>The last pile</h1>
+    <p>step 30 of 30</p>
+  </header>
+  <main>
+    <hr>
+    <p>The rest of the postcards came in one pile, and they are out of order.</p><table class="cards"><tr><th>Mailed on</th><th>Postcard</th><th>Letter</th></tr><tr><td>17 January</td><td>The flat drawing</td><td>how many positive divisors 2026 has</td></tr><tr><td>27 January</td><td>The floor that never repeats</td><td>the only even prime</td></tr><tr><td>19 January</td><td>The silver medal</td><td>handshakes if 4 people all shake hands once</td></tr><tr><td>5 January</td><td>The big book</td><td>last digit of 8<sup>2026</sup></td></tr><tr><td>24 January</td><td>The taxi</td><td>remainder when 2<sup>2026</sup> is divided by 7</td></tr><tr><td>20 January</td><td>The old search engine</td><td>remainder when 3<sup>100</sup> is divided by 13</td></tr><tr><td>10 January</td><td>The movie website</td><td>ways to arrange the letters N O O N</td></tr><tr><td>8 January</td><td>The harbor</td><td>how many Platonic solids there are</td></tr><tr><td>25 January</td><td>The musician</td><td>remainder when 2026 is divided by 5</td></tr><tr><td>28 January</td><td>The town</td><td>last digit of 3<sup>2026</sup></td></tr><tr><td>15 January</td><td>The favorite trick</td><td>how many primes are one less than a perfect square</td></tr><tr><td>23 January</td><td>The surprised people</td><td>most pieces of pizza from 3 straight cuts</td></tr></table><p>Twelve letters, two words stuck together.</p>
+    <h3>Where is the dumpling now?</h3>
+    <hr>
+  </main>
+<section id="comments" data-page="jan30">
+  <h2>Comments</h2>
+  <p id="comment-status"></p>
+  <div id="comment-list"></div>
+
+  <form method="post" action="https://dumplingcomments.jhxaybzc.workers.dev/comments">
+    <input type="hidden" name="page" value="jan30">
+    <input type="hidden" name="return" value="">
+    <p>
+      <label for="c-name">Name (optional)</label><br>
+      <input id="c-name" name="name" maxlength="40">
+    </p>
+    <p>
+      <label for="c-body">Comment</label><br>
+      <textarea id="c-body" name="body" rows="5" maxlength="2000" required></textarea>
+    </p>
+    <p hidden>
+      <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+    </p>
+    <p><button type="submit">Post</button></p>
+  </form>
+</section>
+
+<script>
+(function () {
+  var api = "https://dumplingcomments.jhxaybzc.workers.dev/comments";
+  var box = document.getElementById("comments");
+  var page = box.dataset.page;
+  box.querySelector('input[name="return"]').value = location.href.split("#")[0].split("?")[0];
+
+  var messages = {
+    sent: "Thanks for commenting!",
+    slow: "You're posting a lot. Please wait a few minutes.",
+    error: "Something was wrong with that comment. Please try again."
+  };
+  var status = new URLSearchParams(location.search).get("comment");
+  if (messages[status]) document.getElementById("comment-status").textContent = messages[status];
+
+  fetch(api + "?page=" + encodeURIComponent(page))
+    .then(function (r) { return r.json(); })
+    .then(function (comments) {
+      var list = document.getElementById("comment-list");
+      if (!comments.length) { list.textContent = "No comments yet."; return; }
+      comments.forEach(function (c) {
+        var div = document.createElement("div");
+        div.className = "comment";
+        var who = document.createElement("p");
+        var b = document.createElement("b");
+        b.textContent = c.name;
+        who.appendChild(b);
+        who.appendChild(document.createTextNode(" " + new Date(c.created * 1000).toISOString().slice(0, 10)));
+        var text = document.createElement("p");
+        text.textContent = c.body;
+        text.style.whiteSpace = "pre-wrap";
+        div.appendChild(who);
+        div.appendChild(text);
+        list.appendChild(div);
+      });
+    })
+    .catch(function () {
+      document.getElementById("comment-list").textContent = "Couldn't load comments.";
+    });
+})();
+</script>
+    <footer>
+        <p>Go back to <a href="/">the main page</a>.</p>
+        <p>© 2026 Jeremy Huang</p>
+    </footer>
+</body>
+</html>

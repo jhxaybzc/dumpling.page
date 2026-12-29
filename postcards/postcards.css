@@ -1,0 +1,6 @@
+main { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+main img { max-width: 100%; height: auto; }
+main ol { display: inline-block; text-align: left; }
+.big { font-family: monospace; font-size: 1.6em; }
+.cards { margin: 0 auto; border-collapse: collapse; text-align: left; }
+.cards th, .cards td { border: 1px solid #75715e; padding: 6px 10px; }
